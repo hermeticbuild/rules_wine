@@ -10,7 +10,7 @@ windows_binary = rule(
     toolchains = [
         "//wine:adapter_toolchain_type",
         "@hermetic_launcher//launcher:finalizer_toolchain_type",
-        "@hermetic_launcher//launcher:template_exec_toolchain_type",
+        "@hermetic_launcher//launcher:template_toolchain_type",
     ],
     doc = """Wrap a Windows executable for use with bazel run or as another rule's tool.
 
