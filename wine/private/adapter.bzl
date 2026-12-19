@@ -21,11 +21,7 @@ def adapter_impl(ctx):
     config = ctx.actions.declare_file(executable.basename + ".json", sibling = executable)
     entrypoint = launcher.entrypoint(runner.launcher.executable)
     entrypoint.embedded_args("--config").runfiles(config).embedded_args("--")
-    entrypoint.compile(
-        ctx,
-        output_file = executable,
-        cfg = "exec",
-    )
+    entrypoint.compile(ctx, output_file = executable)
     ctx.actions.write(config, json.encode({
         "arch": runner.arch,
         "payload": runfile_path(ctx, binary.file),
